@@ -1,0 +1,15 @@
+Completed requirements:
+- Implemented the Expedition class with game state fields, getters, and a defensive copy in getMap().
+- Implemented startNewGame(int rows, int cols) supporting dimensions from 5 to 12 (inclusive), 4 * rows * cols starting/max energy, and random placement of S, X, 3 R tiles, 3 H tiles, and 1 C tile using java.util.Random.
+- Implemented move(String direction), renderMap(), getScore(), and VICTORY, DEFEAT, and ABANDONED end states without console I/O inside Expedition.
+- Created the ResultStore class skeleton in src/ with compilable placeholder methods (appendResult, loadRecords, highestWinningScore).
+
+Known problems:
+- execute(String command) is still a placeholder and full command parsing is planned for Stage 4.
+- ResultStore file reading, writing, and high-score calculation are not yet implemented and will be completed in Stage 4.
+
+One design decision:
+- Render '@' dynamically at the player's current (row, column) inside renderMap() rather than storing '@' inside the char[][] map array, keeping the underlying terrain array clean and avoiding accidental state corruption.
+
+Assistance disclosure:
+- AI assistance was used during Stage 2 for concept clarification, debugging/testing guidance, and reviewing code structure. Relevant records and transcripts are included in the single assistance PDF.
