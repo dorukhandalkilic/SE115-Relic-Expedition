@@ -13,3 +13,20 @@ One design decision:
 
 Assistance disclosure:
 - AI assistance was used during Stage 2 for concept clarification, debugging/testing guidance, and reviewing code structure. Relevant records and transcripts are included in the single assistance PDF.
+
+--- MILESTONE NOTE (STAGE 3) ---
+
+1. Completed Requirements:
+- Separated responsibilities cleanly: kept all console I/O in Main while keeping Expedition and ResultStore completely free of UI/I/O logic.
+- Verified encapsulation and independent object state in Expedition (private instance fields, no static state, defensive deep copy in getMap()).
+- Implemented safe integer input parsing (readInt) and dimension validation (5-12) in Main without crashing on non-numeric inputs.
+- Built the full interactive gameplay loop displaying the rendered map, energy, relics, moves, move feedback (BLOCKED / INVALID_COMMAND), and final outcome/score before returning to the main menu.
+
+2. Known Problems:
+- None for Stage 3 scope. (execute() command parsing and ResultStore file I/O remain as compilable placeholders for Stage 4 per project schedule.)
+
+3. Design Decision:
+- [Buraya Stage 3 için kendi tasarım kararını 1-2 cümleyle Türkçe veya İngilizce yaz, İngilizceye çevirip ekleyelim. Örneğin: readInt yardımcı metodunu yazarak sayı dışı girdilerde programın çökmesini engelledim ve oyun döngüsünü game.getStatus().equals("ACTIVE") koşuluna bağlayarak oyunun tüm bitiş durumlarını tek merkezden yönettim.]
+
+4. Assistance Disclosure:
+- AI assistance (Gemini) was used during Stage 3 to review class separation rules, plan the gameplay loop structure, and verify input handling edge cases. All code and explanations were written independently. Full logs are documented in the updated Assistance PDF.
