@@ -1,6 +1,4 @@
 import java.io.File;
-import java.io.FileInputStream;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
@@ -45,10 +43,20 @@ public class Main {
 
                     String outcome = game.execute(input);
 
-                    if (outcome.equals("BLOCKED")) {
+                    if ("MOVED".equals(outcome)){
+
+                    } else if ("BLOCKED".equals(outcome)) {
                         System.out.println("You hit the map boundary! No energy was spent");
-                    }else if (outcome.equals("INVALID_COMMAND")) {
-                        System.out.println("Invalid command. Please enter only U, D, L, R.");
+                    }else if ("INVALID_COMMAND".equals(outcome)) {
+                        System.out.println("Invalid command. Please enter only U, D, L, R, status, map, help or quit.");
+                    }else if ("QUIT".equals(outcome)){
+                        System.out.println("Expedition abandoned.");
+                    }else if ("NOT_ACTIVE".equals(outcome)){
+                        System.out.println("Game is not active.");
+                    }else if ("VICTORY".equals(outcome) || "DEFEAT".equals(outcome)){
+                        System.out.println("Outcome: " + outcome);
+                    }else{
+                        System.out.println(outcome);
                     }
                 }
 
@@ -114,4 +122,3 @@ public class Main {
 
 
     }
-
