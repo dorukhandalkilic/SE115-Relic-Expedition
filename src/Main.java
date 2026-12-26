@@ -1,7 +1,11 @@
+import java.io.File;
+import java.io.FileInputStream;
 import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
+    private static final String RESULTS_PATH = "data/results.txt";
+
     public static void main(String[] args) {
 
         Scanner scanner= new Scanner(System.in);
@@ -36,10 +40,10 @@ public class Main {
                     System.out.println("Relics: " + game.getCollectedRelics() + "/" + game.getRequiredRelics());
                     System.out.println("Moves: " + game.getMoves());
 
-                    System.out.println("Enter move (U/D/L/R):");
-                    String dir = scanner.nextLine().trim().toUpperCase(Locale.ROOT);
+                    System.out.println("Enter command (U/D/L/R, status, map, help, quit): ");
+                    String input = scanner.nextLine();
 
-                    String outcome = game.move(dir);
+                    String outcome = game.execute(input);
 
                     if (outcome.equals("BLOCKED")) {
                         System.out.println("You hit the map boundary! No energy was spent");
@@ -48,10 +52,43 @@ public class Main {
                     }
                 }
 
+                String finalStatus = game.getStatus();
                 System.out.println("\n--- Game Over ---");
                 System.out.println(game.renderMap());
                 System.out.println("Outcome: " + game.getStatus());
                 System.out.println("Final Score: " + game.getScore());
+
+                if ("VICTORY".equals(finalStatus) || "DEFEAT".equals(finalStatus) || "ABANDONED".equals(finalStatus)){
+                    File dataDir = new File("data");
+                    if (!dataDir.exists()) {
+                        dataDir.mkdirs();
+                    }
+
+                    while (true) {
+                        System.out.println("Enter player name (1-20 chars, A-Z/a-z/0-9/_/-, or '-' to skip):");
+                        String playerName = scanner.nextLine().trim();
+
+                        if ("-".equals(playerName)) {
+                            System.out.println("Results was not saved.");
+                            break;
+                        }
+
+                        boolean saved = ResultStore.appendResult(RESULTS_PATH, playerName, game.getScore(), finalStatus);
+                        if (saved) {
+                            System.out.println("Result saved to " + RESULTS_PATH);
+                            break;
+                        }
+                        System.out.println("Invalid name or write error. Please try again.");
+                    }
+
+                    String[][] records = ResultStore.loadRecords(RESULTS_PATH);
+                    int best = ResultStore.highestWinningScore(records);
+                    if (best == -1) {
+                        System.out.println("No VICTORY record yet.");
+                    }else {
+                        System.out.println("Highest winning score : " + best);
+                    }
+                }
             } else if (choice.equals ("2")){
                 System.out.println("Exiting");
                 running = false;

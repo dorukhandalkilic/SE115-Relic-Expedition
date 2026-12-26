@@ -1,3 +1,5 @@
+import javax.print.DocFlavor;
+import java.util.Locale;
 import java.util.Random;
 
 public class Expedition {
@@ -144,7 +146,49 @@ public class Expedition {
     }
 
     public String execute(String command) {
-        return "INVALID_COMMAND";
+        if (command == null) {
+            return "INVALID_COMMAND";
+        }
+
+        String normalized = command.trim().toLowerCase(java.util.Locale.ROOT);
+        if (normalized.isEmpty()){
+            return "INVALID_COMMAND";
+        }
+
+        switch (normalized) {
+            case "u":
+                return move("U");
+
+            case "d":
+                return move("D");
+
+            case  "l":
+                return move("L");
+
+            case "r":
+                return move("R");
+
+            case "status":
+                return getStatus();
+
+            case "map":
+                return renderMap();
+
+            case "help":
+                return "U D L R status map help quit";
+
+            case "quit":
+                if ("ACTIVE".equals(status)){
+                    status = "ABANDONED";
+                    return "QUIT";
+
+                }
+                return "NOT_ACTIVE";
+            default:
+                return "INVALID_COMMAND";
+
+        }
+
     }
 
     public int getRow() {
