@@ -30,3 +30,10 @@ Assistance disclosure:
 
 4. Assistance Disclosure:
 - AI assistance (Gemini) was used during Stage 3 to review class separation rules, plan the gameplay loop structure, and verify input handling edge cases. All code and explanations were written independently. Full logs are documented in the updated Assistance PDF.
+Stage 4 Milestone — Persistence & Command Integration
+
+Command layer (Expedition.java): Unified gameplay input through execute(command) with Locale.ROOT normalization, supporting U/D/L/R, status, map, help, and quit (ABANDONED transition via quitGame()).
+
+Persistence layer (ResultStore.java): Implemented appendResult, loadRecords, and highestWinningScore using plain arrays, UTF-8 low-level I/O, strict ASCII/format validation (no trim() on loaded fields, -1 split limit, 50-row cap), no collections, no console I/O, and no mkdirs().
+
+Entry & UI (Main.java): Kept console prompts and data/ directory creation (mkdirs()) in Main, delegated name validation to ResultStore.appendResult with re-prompting and "-" skip support, and printed the latest highest VICTORY score after each run.
